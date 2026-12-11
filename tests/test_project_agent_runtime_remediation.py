@@ -297,6 +297,7 @@ def _runtime_fixture(
 def test_audit_binds_external_venv_only_during_validation(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
+    monkeypatch.delenv("PYTHONDONTWRITEBYTECODE", raising=False)
     control, executor, _, manifest_path, run = _runtime_fixture(tmp_path)
     trusted = tmp_path / "trusted-venv"
     (trusted / "bin").mkdir(parents=True)

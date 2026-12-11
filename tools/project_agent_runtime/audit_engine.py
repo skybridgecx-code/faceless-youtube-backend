@@ -156,6 +156,7 @@ def _run_validations(
         try:
             completed = subprocess.run(
                 list(argv), cwd=root, capture_output=True, text=True,
+                env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"},
                 timeout=timeout_seconds, check=False,
             )
         except (OSError, subprocess.TimeoutExpired) as exc:
